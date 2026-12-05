@@ -1,4 +1,4 @@
-const CACHE_NAME = "delta-v2";
+const CACHE_NAME = "delta-v3";
 
 const FILES = [
   "./",
