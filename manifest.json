@@ -1,0 +1,20 @@
+
+{
+  "name": "Delta - Sara",
+  "short_name": "Delta",
+  "description": "La tua assistente personale",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171323",
+  "theme_color": "#171323",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
