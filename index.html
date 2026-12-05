@@ -131,5 +131,14 @@
       if (e.key === "Enter") sendMessage();
     });
   </script>
+    <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => console.log("Delta è pronta!"))
+          .catch(error => console.error("Errore:", error));
+      });
+    }
+    </script>
 </body>
 </html>
