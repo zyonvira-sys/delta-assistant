@@ -110,27 +110,60 @@
     <button onclick="sendMessage()">➤</button>
   </footer>
 
-  <script>
-    function sendMessage() {
-      const input = document.getElementById("input");
-      const chat = document.getElementById("chat");
-      const value = input.value.trim();
 
-      if (!value) return;
+<script>
+async function sendMessage() {
+  const input = document.getElementById("input");
+  const chat = document.getElementById("chat");
+  const value = input.value.trim();
 
-      const message = document.createElement("div");
-      message.className = "message user";
-      message.textContent = value;
-      chat.appendChild(message);
+  if (!value) return;
 
-      input.value = "";
-      chat.scrollTop = chat.scrollHeight;
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = value;
+  chat.appendChild(userMessage);
+
+  input.value = "";
+  input.disabled = true;
+
+  const loading = document.createElement("div");
+  loading.className = "message sara";
+  loading.textContent = "Uff... fammi pensare! 🙄";
+  chat.appendChild(loading);
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: value })
+    });
+
+    if (!response.ok) {
+      throw new Error("Errore del server");
     }
 
-    document.getElementById("input").addEventListener("keydown", e => {
-      if (e.key === "Enter") sendMessage();
-    });
-  </script>
+    const data = await response.json();
+    loading.textContent = data.reply;
+
+  } catch (error) {
+    loading.textContent =
+      "Ehi! Non riesco a raggiungere il mio cervello. 😭";
+
+  } finally {
+    input.disabled = false;
+    input.focus();
+    chat.scrollTop = chat.scrollHeight;
+  }
+}
+
+document.getElementById("input").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
     <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
