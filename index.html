@@ -111,7 +111,17 @@
   </footer>
 
 
+
 <script>
+const SESSION_KEY = "delta_session_id";
+
+let sessionId = localStorage.getItem(SESSION_KEY);
+
+if (!sessionId) {
+  sessionId = crypto.randomUUID();
+  localStorage.setItem(SESSION_KEY, sessionId);
+}
+
 async function sendMessage() {
   const input = document.getElementById("input");
   const chat = document.getElementById("chat");
@@ -138,7 +148,10 @@ async function sendMessage() {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message: value })
+      body: JSON.stringify({
+        session_id: sessionId,
+        message: value
+      })
     });
 
     if (!response.ok) {
@@ -149,6 +162,7 @@ async function sendMessage() {
     loading.textContent = data.reply;
 
   } catch (error) {
+    console.error(error);
     loading.textContent =
       "Ehi! Non riesco a raggiungere il mio cervello. 😭";
 
